@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amulya H P — Computer Science Student & Aspiring Developer</title>
+  <meta name="description" content="Portfolio of Amulya H P — Computer Science and Engineering student at PESITM, passionate about AI, Cybersecurity, and Software Development." />
+  <meta name="keywords" content="Amulya H P, Computer Science, Portfolio, PESITM, AI, Cybersecurity, Software Development" />
+  <meta property="og:title" content="Amulya H P — Portfolio" />
+  <meta property="og:description" content="CSE student passionate about AI, Cybersecurity & Software Development." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ═══════════════════════════════════════════
+       DESIGN SYSTEM — Mixed Colour + Stylish
+       Hero:        deep navy gradient
+       About:       warm cream #fdf6ee
+       Skills:      soft indigo #eef0fb
+       Projects:    white #ffffff
+       Education:   mint-teal #edfaf4
+       ProfDev:     lavender #f3eeff
+       Soft Skills: peach #fff4ee
+       Certificates:sky blue #eaf6ff
+       Contact:     slate #f1f4f8
+    ═══════════════════════════════════════════ */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #f8f9fb;
+      color: #1a2332;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #e8edf3; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg,#4f7fdf,#a855f7);
+      border-radius: 3px;
+    }
+
+    /* ══════════════════════════════════════
+       TYPOGRAPHY — static navy+sky, no shimmer
+    ══════════════════════════════════════ */
+    .gradient-text {
+      color: #1e3a5f;
+      background: none;
+      -webkit-text-fill-color: #1e3a5f;
+      animation: none;
+    }
+
+    .gradient-text-blue {
+      color: #2563eb;
+      background: none;
+      -webkit-text-fill-color: #2563eb;
+    }
+
+    /* ══════════════════════════════════════
+       NAV — navy background, sky-blue accent
+    ══════════════════════════════════════ */
+    .nav-link {
+      position: relative;
+      color: #cbd5e1;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.22s ease;
+      padding: 4px 0;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: #60a5fa;
+      border-radius: 2px;
+      transition: width 0.28s ease;
+    }
+    .nav-link:hover { color: #ffffff; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: #ffffff; font-weight: 600; }
+    .nav-link.active::after { width: 100%; }
+
+    /* ══════════════════════════════════════
+       SECTION TAG — sky blue, no purple
+    ══════════════════════════════════════ */
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #2563eb;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-tag::before { content: '//'; color: #64748b; }
+
+    /* ══════════════════════════════════════
+       CARDS — glass on light backgrounds
+    ══════════════════════════════════════ */
+    .glass-card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(30,58,95,0.07);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.32s ease,
+                  border-color 0.32s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 16px 40px rgba(79,127,223,0.18);
+      border-color: rgba(79,127,223,0.4);
+    }
+
+    /* ══════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════ */
+    .btn-primary {
+      background: linear-gradient(135deg,#4f7fdf,#a855f7);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,#2d6cdf,#9333ea);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(79,127,223,0.4);
+    }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 10px;
+      padding: 11px 26px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.28);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════════════
+       PROFILE RING — clean border, gentle float only
+       NO hue-rotate, NO colour filter on photo
+    ══════════════════════════════════════ */
+    .profile-ring {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb, #60a5fa);
+      padding: 4px;
+      border-radius: 50%;
+      animation: profileFloat 5s ease-in-out infinite,
+                 photoEntrance 0.9s ease 0.3s both;
+      will-change: transform;
+      box-shadow: 0 4px 24px rgba(37,99,235,0.22);
+    }
+    .profile-inner {
+      background: #f0f4fa;
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: block;
+    }
+
+    @keyframes profileFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    @keyframes photoEntrance {
+      from { opacity:0; transform: scale(0.90); }
+      to   { opacity:1; transform: scale(1); }
+    }
+
+    /* ══════════════════════════════════════
+       TIMELINE
+    ══════════════════════════════════════ */
+    .timeline-line {
+      position: absolute;
+      left: 20px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom,#4f7fdf,#a855f7,transparent);
+    }
+    .timeline-dot {
+      width: 14px; height: 14px;
+      background: linear-gradient(135deg,#4f7fdf,#a855f7);
+      border-radius: 50%;
+      border: 2px solid #edfaf4;
+      box-shadow: 0 0 0 4px rgba(79,127,223,0.2);
+      flex-shrink: 0;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .timeline-dot:hover {
+      box-shadow: 0 0 0 6px rgba(79,127,223,0.3);
+      transform: scale(1.2);
+    }
+
+    /* ══════════════════════════════════════
+       SKILL CHIPS
+    ══════════════════════════════════════ */
+    .skill-chip {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(79,127,223,0.25);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease,
+                  background 0.25s ease;
+    }
+    .skill-chip:hover {
+      background: #fff;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(79,127,223,0.18);
+    }
+
+    /* ══════════════════════════════════════
+       BADGES
+    ══════════════════════════════════════ */
+    .badge-progress {
+      background: #fff8e1;
+      border: 1px solid #fbbf24;
+      color: #92680a;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-completed {
+      background: #edfaf3;
+      border: 1px solid #34d399;
+      color: #065f46;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-completed::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseDot 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulseDot {
+      0%,100% { opacity:1; transform: scale(1); }
+      50%      { opacity:0.5; transform: scale(0.7); }
+    }
+
+    /* ══════════════════════════════════════
+       INTEREST CARDS
+    ══════════════════════════════════════ */
+    .interest-card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.32s ease;
+      cursor: default;
+      backdrop-filter: blur(6px);
+    }
+    .interest-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 40px rgba(79,127,223,0.16);
+    }
+
+    /* ══════════════════════════════════════
+       SOFT SKILL PILLS
+    ══════════════════════════════════════ */
+    .soft-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 50px;
+      padding: 11px 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #1a2332;
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+    }
+    .soft-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 22px rgba(79,127,223,0.15);
+    }
+
+    /* ══════════════════════════════════════
+       FORM
+    ══════════════════════════════════════ */
+    .form-input {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #d8dde5;
+      border-radius: 9px;
+      padding: 13px 16px;
+      color: #1a2332;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .form-input::placeholder { color: #94a3b8; }
+    .form-input:focus {
+      border-color: #4f7fdf;
+      box-shadow: 0 0 0 3px rgba(79,127,223,0.14);
+    }
+
+    /* ══════════════════════════════════════
+       SCROLL REVEAL — staggered fade+slide
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1),
+                  transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal-stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:0.05s}
+    .reveal-stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:0.14s}
+    .reveal-stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:0.23s}
+    .reveal-stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:0.32s}
+    .reveal-stagger.visible > *:nth-child(5){opacity:1;transform:none;transition-delay:0.41s}
+    .reveal-stagger.visible > *:nth-child(6){opacity:1;transform:none;transition-delay:0.50s}
+
+    /* ══════════════════════════════════════
+       HERO ENTRANCE — cascading stagger
+    ══════════════════════════════════════ */
+    .hero-badge   { animation: fadeUp 0.65s ease 0.1s both; }
+    .hero-h1      { animation: fadeUp 0.65s ease 0.25s both; }
+    .hero-sub     { animation: fadeUp 0.65s ease 0.4s both; }
+    .hero-intro   { animation: fadeUp 0.65s ease 0.52s both; }
+    .hero-btns    { animation: fadeUp 0.65s ease 0.64s both; }
+    .hero-socials { animation: fadeUp 0.65s ease 0.76s both; }
+    .hero-code    { animation: fadeUp 0.65s ease 0.72s both; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ══════════════════════════════════════
+       TECH TAG
+    ══════════════════════════════════════ */
+    .tech-tag {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(79,127,223,0.3);
+      color: #1e5ba8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .tech-tag:hover { background:#fff; transform:scale(1.06); }
+
+    /* ══════════════════════════════════════
+       STAT BOX
+    ══════════════════════════════════════ */
+    .stat-box {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 12px;
+      padding: 15px 18px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.28s ease;
+    }
+    .stat-box:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 22px rgba(79,127,223,0.15);
+    }
+
+    /* ══════════════════════════════════════
+       CODE CARD
+    ══════════════════════════════════════ */
+    .code-decoration {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #64748b;
+      line-height: 1.85;
+      user-select: none;
+    }
+    .code-decoration .keyword { color: #7c3aed; }
+    .code-decoration .string  { color: #059669; }
+    .code-decoration .comment { color: #94a3b8; }
+    .code-decoration .var     { color: #2563eb; }
+
+    /* ══════════════════════════════════════
+       MOBILE MENU
+    ══════════════════════════════════════ */
+    #mobile-menu {
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    #mobile-menu.open { max-height: 440px; opacity: 1; }
+
+    /* ══════════════════════════════════════
+       CERTIFICATES
+    ══════════════════════════════════════ */
+    .cert-card:hover .cert-img { transform: scale(1.05); }
+
+    /* ══════════════════════════════════════
+       FLOATING SHAPES in hero bg
+    ══════════════════════════════════════ */
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: shapeDrift 10s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes shapeDrift {
+      0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+      33%      { transform: translateY(-18px) rotate(8deg) scale(1.04); }
+      66%      { transform: translateY(10px) rotate(-5deg) scale(0.97); }
+    }
+
+    /* ══════════════════════════════════════
+       SECTION WAVE DIVIDERS
+    ══════════════════════════════════════ */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      display: block;
+    }
+    .wave-divider svg { display: block; }
+
+    /* scroll bounce */
+    .scroll-arrow { animation: scrollBounce 1.6s ease-in-out infinite; }
+    @keyframes scrollBounce {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(7px); }
+    }
+
+    /* ══════════════════════════════════════
+       REDUCED MOTION
+    ══════════════════════════════════════ */
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        animation-duration:0.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:0.01ms !important;
+      }
+      .reveal, .reveal-stagger > * { opacity:1 !important; transform:none !important; }
+    }
+
+    /* ══════════════════════════════════════
+       GLOBAL TEXT READABILITY OVERRIDES
+       Ensures all paragraph/desc text is
+       dark charcoal on light backgrounds
+    ══════════════════════════════════════ */
+    p, li, label, .text-slate-400, .text-slate-500,
+    .text-slate-600, .text-muted {
+      color: #1f2937;
+    }
+    /* Section subtitles just below headings stay slightly lighter */
+    .section-subtitle { color: #374151; }
+    /* Small mono labels stay muted */
+    .text-xs.font-mono, .section-tag, .font-mono { color: inherit; }
+
+    /* ══════════════════════════════════════
+       ORBS — back as subtle bg accents
+    ══════════════════════════════════════ */
+    .orb {
+      display: block;
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      animation: shapeDrift 12s ease-in-out infinite;
+      will-change: transform;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:linear-gradient(135deg,#1e3a5f 0%,#2d1b69 100%);border-bottom:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(14px);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="#home" class="font-mono font-bold text-lg" style="color:#ffffff;text-decoration:none;">
+        <span style="background:linear-gradient(90deg,#60a5fa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">AHP</span><span style="color:rgba(255,255,255,0.4);">.</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home"      class="nav-link">Home</a>
+        <a href="#about"     class="nav-link">About</a>
+        <a href="#skills"    class="nav-link">Skills</a>
+        <a href="#projects"  class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#contact"   class="nav-link">Contact</a>
+      </div>
+
+      <!-- CTA + hamburger -->
+      <div class="flex items-center gap-4">
+        <a href="mailto:amulyahp67@gmail.com" class="hidden md:inline-flex btn-secondary text-sm py-2 px-5">
+            Hire Me
+        </a>
+        <button id="hamburger" class="md:hidden p-2 transition-colors" style="color:rgba(255,255,255,0.8);" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" style="background:#ffffff;border-top:1px solid #e4e7ec;">
+      <div class="pb-4 space-y-1 pt-3">
+        <a href="#home"         class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Home</a>
+        <a href="#about"        class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">About</a>
+        <a href="#skills"       class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Skills</a>
+        <a href="#projects"     class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Projects</a>
+        <a href="#education"    class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Education</a>
+        <a href="#certificates" class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Certificates</a>
+        <a href="#contact"      class="block px-3 py-2.5 rounded-lg transition-all" style="color:#5a6a7e;font-size:0.875rem;font-weight:500;">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-16" style="background:linear-gradient(160deg,#f0f4fa 0%,#f8f9fb 60%,#eef2f8 100%);">
+
+  <!-- Soft decorative shape — no animation, no neon -->
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full" style="background:radial-gradient(circle,rgba(45,108,223,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full" style="background:radial-gradient(circle,rgba(30,58,95,0.05) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left content -->
+      <div>
+        <!-- Tag -->
+        <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 hero-badge" style="background:#e8f0fb;border:1px solid #bccfe8;">
+          <span class="w-2 h-2 rounded-full" style="background:#22c55e;"></span>
+          <span class="font-mono font-medium" style="font-size:0.8rem;color:#1e5ba8;">Available for opportunities</span>
+        </div>
+
+        <!-- Heading -->
+        <h1 class="font-black leading-tight tracking-tight mb-4 hero-h1" style="font-size:clamp(2.4rem,6vw,4rem);color:#111827;">
+          Hi, I'm<br />
+          <span style="color:#1e3a5f;">Amulya H P.</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="font-medium mb-6 leading-relaxed hero-sub" style="font-size:1.05rem;color:#374151;">
+          Computer Science Student &nbsp;·&nbsp; Aspiring Software Developer<br class="hidden sm:block" />
+          Exploring <span style="color:#1d4ed8;font-weight:600;">AI</span> &amp; <span style="color:#1e40af;font-weight:600;">Cybersecurity</span>
+        </p>
+
+        <!-- Intro -->
+        <p class="leading-relaxed mb-10 hero-intro" style="font-size:0.95rem;color:#374151;max-width:460px;">
+          CSE student passionate about programming, problem-solving, and emerging technologies. I enjoy learning new concepts, experimenting with ideas, and building practical solutions.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-4 mb-10 hero-btns">
+          <a href="#projects" class="btn-primary">
+            <span class="flex items-center gap-2">
+              <i data-lucide="folder-open" class="w-4 h-4"></i>
+              Explore My Work
+            </span>
+          </a>
+          <a href="./Resume - Amulya H P.pdf.pdf" download="Resume - Amulya H P.pdf" class="btn-secondary flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download Resume
+          </a>
+        </div>
+
+        <!-- Social links -->
+        <div class="flex items-center gap-5 hero-socials">
+          <span class="font-mono uppercase tracking-widest" style="font-size:0.68rem;color:#6b7280;">Find me on</span>
+          <div class="h-px flex-1 max-w-16" style="background:#d1d5db;"></div>
+          <a href="https://github.com/amulyahp67-stack" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 transition-all duration-300 group" style="color:#374151;text-decoration:none;">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span style="font-size:0.875rem;font-weight:500;">GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/amulya-h-p-256521389/" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 transition-all duration-300" style="color:#374151;text-decoration:none;">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span style="font-size:0.875rem;font-weight:500;">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: profile + code card -->
+      <div class="flex flex-col items-center gap-8">
+
+        <!-- Profile image -->
+        <div class="profile-ring w-56 h-56 sm:w-64 sm:h-64 mx-auto">
+          <div class="profile-inner">
+            <img
+              src="./profile.jpg.jpeg"
+              alt="Amulya H P — Computer Science and Engineering student at PESITM, Shivamogga"
+              style="width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%;display:block;min-width:100%;min-height:100%;"
+            />
+          </div>
+        </div>
+
+        <!-- Floating code card -->
+        <div class="glass-card p-5 w-full max-w-sm code-decoration text-sm shadow-2xl">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+            <span class="ml-2 text-slate-600 text-xs font-mono">amulya.py</span>
+          </div>
+          <div>
+            <div><span class="keyword">class</span> <span class="var">Student</span>:</div>
+            <div class="ml-4"><span class="keyword">def</span> <span class="var">__init__</span>(self):</div>
+            <div class="ml-8"><span class="var">self</span>.name = <span class="string">"Amulya H P"</span></div>
+            <div class="ml-8"><span class="var">self</span>.degree = <span class="string">"CSE"</span></div>
+            <div class="ml-8"><span class="var">self</span>.cgpa = <span class="string">8.2</span></div>
+            <div class="ml-8"><span class="var">self</span>.interests = [</div>
+            <div class="ml-12"><span class="string">"AI"</span>, <span class="string">"Cybersecurity"</span>,</div>
+            <div class="ml-12"><span class="string">"Blockchain"</span></div>
+            <div class="ml-8">]</div>
+            <div class="ml-4 mt-2"><span class="keyword">def</span> <span class="var">build</span>(self):</div>
+            <div class="ml-8"><span class="keyword">return</span> <span class="string">"the future 🚀"</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-arrow" style="color:#8898aa;">
+    <span style="font-size:0.65rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;">Scroll</span>
+    <i data-lucide="chevrons-down" class="w-4 h-4"></i>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="about" class="py-24 relative" style="background:#ffffff;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="reveal mb-14 text-center">
+      <div class="section-tag justify-center">about me</div>
+      <h2 class="text-4xl sm:text-5xl font-black" style="color:#1a2332;">A Little <span style="color:#2d6cdf;">About Me</span></h2>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+      <!-- Left text -->
+      <div class="lg:col-span-3 reveal space-y-5">
+        <p class="text-lg leading-relaxed" style="color:#111827;">
+          I'm <span style="color:#1e3a5f;font-weight:600;">Amulya H P</span>, a Computer Science and Engineering student at
+          <span style="color:#1d4ed8;font-weight:600;">PES Institute of Technology and Management</span>, Shivamogga.
+        </p>
+        <p class="leading-relaxed" style="color:#1f2937;">
+          I am building my technical foundation in C, Python, data structures, and programming fundamentals — the building blocks that underpin everything in computing.
+        </p>
+        <p class="leading-relaxed" style="color:#1f2937;">
+          I am particularly fascinated by <span style="color:#1d4ed8;font-weight:500;">Artificial Intelligence</span>,
+          <span style="color:#1e40af;font-weight:500;">Cybersecurity</span>,
+          <span style="color:#1e40af;font-weight:500;">Blockchain Technology</span>, and
+          <span style="color:#1d4ed8;font-weight:500;">Software Development</span> — fields that are actively reshaping the world.
+        </p>
+        <p class="leading-relaxed" style="color:#1f2937;">
+          I believe in continuous learning, practical experimentation, and turning ideas into meaningful technical solutions.
+        </p>
+
+        <!-- Contact quick-links -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="mailto:amulyahp67@gmail.com" class="flex items-center gap-2 transition-colors text-sm" style="color:#5a6a7e;text-decoration:none;">
+            <i data-lucide="mail" class="w-4 h-4" style="color:#2d6cdf;"></i>
+            amulyahp67@gmail.com
+          </a>
+          <span style="color:#d0dae6;">·</span>
+          <a href="https://github.com/amulyahp67-stack" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 transition-colors text-sm" style="color:#5a6a7e;text-decoration:none;">
+            <i data-lucide="github" class="w-4 h-4" style="color:#2d6cdf;"></i>
+            amulyahp67-stack
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: education stats -->
+      <div class="lg:col-span-2 reveal space-y-4">
+        <div class="glass-card p-6 space-y-4">
+          <h3 class="font-semibold flex items-center gap-2" style="color:#1a2332;">
+            <i data-lucide="graduation-cap" class="w-5 h-5" style="color:#2d6cdf;"></i>
+            Academic Snapshot
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-3">
+              <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#2d6cdf;"></span>
+              <div>
+                <div class="font-medium" style="color:#1a2332;">B.E. — Computer Science &amp; Engineering</div>
+                <div style="color:#8898aa;">PESITM, Shivamogga · VTU</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#1e5ba8;"></span>
+              <div>
+                <div class="font-medium" style="color:#1a2332;">Expected Graduation: 2029</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="stat-box">
+              <div class="text-2xl font-black" style="color:#1e3a5f;">8.2</div>
+              <div class="text-xs mt-1" style="color:#8898aa;">CGPA</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-2xl font-black" style="color:#1e3a5f;">91%</div>
+              <div class="text-xs mt-1" style="color:#8898aa;">PUC</div>
+            </div>
+            <div class="stat-box">
+              <div class="text-2xl font-black" style="color:#1e3a5f;">92.6%</div>
+              <div class="text-xs mt-1" style="color:#8898aa;">SSLC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <i data-lucide="map-pin" class="w-4 h-4" style="color:#2d6cdf;"></i>
+            <span class="text-sm font-medium" style="color:#1a2332;">Location</span>
+          </div>
+          <p class="text-sm" style="color:#5a6a7e;">Shivamogga, Karnataka, India</p>
+          <p class="text-xs mt-1" style="color:#8898aa;">+91 8904460423</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════════ -->
+<section id="skills" class="py-24 relative" style="background:#f0f4fa;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="reveal mb-14 text-center">
+      <div class="section-tag justify-center">technical skills</div>
+      <h2 class="text-4xl sm:text-5xl font-black" style="color:#1a2332;">My <span style="color:#2d6cdf;">Toolkit</span></h2>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#5a6a7e;font-size:0.95rem;">Building a solid technical foundation — these are the tools and concepts I am actively developing.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Programming Languages -->
+      <div class="glass-card p-7 reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#e8f0fb;border:1px solid #bccfe8;">
+            <i data-lucide="code-2" class="w-5 h-5" style="color:#2d6cdf;"></i>
+          </div>
+          <h3 class="font-bold" style="color:#1a2332;">Programming Languages</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="skill-chip"><span class="text-lg">🔵</span> C</div>
+          <div class="skill-chip"><span class="text-lg">🐍</span> Python</div>
+        </div>
+      </div>
+      <!-- CS Fundamentals -->
+      <div class="glass-card p-7 reveal" style="transition-delay:0.1s">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#e8f0fb;border:1px solid #bccfe8;">
+            <i data-lucide="cpu" class="w-5 h-5" style="color:#1e5ba8;"></i>
+          </div>
+          <h3 class="font-bold" style="color:#1a2332;">CS Fundamentals</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="skill-chip"><i data-lucide="git-branch" class="w-4 h-4"></i> Data Structures</div>
+          <div class="skill-chip"><i data-lucide="terminal" class="w-4 h-4"></i> Programming Fundamentals</div>
+        </div>
+      </div>
+      <!-- Technical Interests -->
+      <div class="glass-card p-7 reveal" style="transition-delay:0.2s">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#e8f0fb;border:1px solid #bccfe8;">
+            <i data-lucide="zap" class="w-5 h-5" style="color:#2d6cdf;"></i>
+          </div>
+          <h3 class="font-bold" style="color:#1a2332;">Technical Interests</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="skill-chip"><i data-lucide="brain" class="w-4 h-4"></i> Artificial Intelligence</div>
+          <div class="skill-chip"><i data-lucide="shield" class="w-4 h-4"></i> Cybersecurity</div>
+          <div class="skill-chip"><i data-lucide="monitor" class="w-4 h-4"></i> Software Development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════════ -->
+<section id="projects" class="py-24 relative" style="background:#ffffff;">
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <div class="reveal mb-14 text-center">
+      <div class="section-tag justify-center">featured work</div>
+      <h2 class="text-4xl sm:text-5xl font-black" style="color:#1a2332;">My <span style="color:#2d6cdf;">Projects</span></h2>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#5a6a7e;font-size:0.95rem;">Projects I am currently exploring and conceptualizing as part of academic work and hackathons.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+
+      <!-- Project 01 -->
+      <div class="glass-card p-7 reveal flex flex-col">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/20 flex items-center justify-center">
+            <i data-lucide="bitcoin" class="w-6 h-6 text-orange-400"></i>
+          </div>
+          <span class="badge-progress">In Progress</span>
+        </div>
+
+      <div class="text-xs font-mono text-slate-500 mb-2 tracking-wider uppercase">Smart India Hackathon (SIH)</div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1a2332;">AirTrace</h3>
+        <p class="text-sm leading-relaxed mb-5 flex-1" style="color:#5a6a7e;">
+          Air-Gapped Bitcoin Forensics Engine — Exploring Bitcoin transaction analysis under SIH Problem Statement 26146, with the concept of developing an offline forensic analysis tool.
+        </p>
+
+        <div class="pt-4 border-t border-white/5 space-y-3">
+          <div class="text-xs text-slate-500 font-mono uppercase tracking-wider">Focus area</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">Blockchain</span>
+            <span class="tech-tag">Forensics</span>
+            <span class="tech-tag">Bitcoin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 02 -->
+      <div class="glass-card p-7 reveal flex flex-col" style="transition-delay:0.1s">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-teal-500/20 border border-green-500/20 flex items-center justify-center">
+            <i data-lucide="eye" class="w-6 h-6 text-green-400"></i>
+          </div>
+          <span class="badge-completed">Completed</span>
+        </div>
+
+        <div class="text-xs font-mono text-slate-500 mb-2 tracking-wider uppercase">Interdisciplinary Project Learning (IDP)</div>
+        <h3 class="text-xl font-bold text-slate-100 mb-3">Anti-Sleep Alarm System</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+          Exploring an eye-movement monitoring concept to identify driver drowsiness, with a planned buzzer and LED-based alert system to prevent accidents caused by fatigue.
+        </p>
+
+        <div class="pt-4 border-t border-white/5 space-y-3">
+          <div class="text-xs text-slate-500 font-mono uppercase tracking-wider">Focus area</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">Computer Vision</span>
+            <span class="tech-tag">AI</span>
+            <span class="tech-tag">Hardware</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 03 -->
+      <div class="glass-card p-7 reveal flex flex-col" style="transition-delay:0.2s">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 border border-blue-500/20 flex items-center justify-center">
+            <i data-lucide="lock" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <span class="badge-progress">In Progress</span>
+        </div>
+
+        <div class="text-xs font-mono text-slate-500 mb-2 tracking-wider uppercase">Hackathon Project</div>
+        <h3 class="text-xl font-bold text-slate-100 mb-3">Secure File Sharing Using Encryption</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+          Conceptualizing a secure file-sharing web application featuring AES-256 encryption, user authentication, and permission-based file access control.
+        </p>
+
+        <div class="pt-4 border-t border-white/5 space-y-3">
+          <div class="text-xs text-slate-500 font-mono uppercase tracking-wider">Planned tech</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">AES-256</span>
+            <span class="tech-tag">SQLite</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Note -->
+    <p class="text-center text-slate-600 text-sm mt-8 font-mono">
+      * All projects are currently in conceptualization / early development phase.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════════ -->
+<section id="education" class="py-28 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent"></div>
+
+  <div class="max-w-4xl mx-auto px-6">
+
+    <div class="reveal mb-16 text-center">
+      <div class="section-tag justify-center">academic journey</div>
+      <h2 class="text-4xl sm:text-5xl font-black">My <span class="gradient-text">Education</span></h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative pl-12 reveal">
+      <div class="timeline-line"></div>
+
+      <!-- PESITM -->
+      <div class="relative mb-12">
+        <div class="absolute -left-[41px] top-1 timeline-dot"></div>
+        <div class="glass-card p-7">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="text-xs font-mono text-blue-400 uppercase tracking-widest mb-1">2025 – 2029 (Expected)</div>
+              <h3 class="text-xl font-bold text-slate-100">Bachelor of Engineering</h3>
+              <div class="text-slate-400 font-medium mt-0.5">Computer Science and Engineering</div>
+            </div>
+            <div class="stat-box text-center min-w-24">
+              <div class="text-2xl font-black gradient-text">8.2</div>
+              <div class="text-xs text-slate-500 mt-1">CGPA (Yr 1)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-sm">
+            <div class="flex items-center gap-2 text-slate-400">
+              <i data-lucide="building-2" class="w-4 h-4 text-blue-400"></i>
+              PES Institute of Technology and Management, Shivamogga
+            </div>
+            <div class="flex items-center gap-2 text-slate-400">
+              <i data-lucide="landmark" class="w-4 h-4 text-violet-400"></i>
+              Visvesvaraya Technological University (VTU)
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="skill-chip text-xs" style="padding:4px 12px">Data Structures</span>
+            <span class="skill-chip text-xs" style="padding:4px 12px">Programming Fundamentals</span>
+            <span class="skill-chip text-xs" style="padding:4px 12px">C</span>
+            <span class="skill-chip text-xs" style="padding:4px 12px">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUC -->
+      <div class="relative mb-12">
+        <div class="absolute -left-[41px] top-1 timeline-dot" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)"></div>
+        <div class="glass-card p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-violet-400 uppercase tracking-widest mb-1">Pre-University</div>
+              <h3 class="text-lg font-bold text-slate-100">PUC (Pre-University Course)</h3>
+              <div class="text-slate-500 text-sm mt-0.5">Science Stream</div>
+            </div>
+            <div class="stat-box text-center min-w-20">
+              <div class="text-2xl font-black gradient-text">91%</div>
+              <div class="text-xs text-slate-500 mt-1">Score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SSLC -->
+      <div class="relative">
+        <div class="absolute -left-[41px] top-1 timeline-dot" style="background:linear-gradient(135deg,#06b6d4,#10b981)"></div>
+        <div class="glass-card p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-1">Secondary School</div>
+              <h3 class="text-lg font-bold text-slate-100">SSLC (10th Grade)</h3>
+            </div>
+            <div class="stat-box text-center min-w-20">
+              <div class="text-2xl font-black gradient-text">92.6%</div>
+              <div class="text-xs text-slate-500 mt-1">Score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROFESSIONAL DEVELOPMENT
+════════════════════════════════════════════ -->
+<section class="py-28 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="reveal mb-14 text-center">
+      <div class="section-tag justify-center">growth mindset</div>
+      <h2 class="text-4xl sm:text-5xl font-black">Always Learning,<br /><span class="gradient-text">Always Building</span></h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+      <div class="reveal">
+        <p class="text-slate-300 text-lg leading-relaxed mb-5">
+          I actively strengthen my technical foundation through academic coursework and structured online learning platforms such as
+          <span class="text-blue-400 font-semibold">Infosys Springboard</span>.
+        </p>
+        <p class="text-slate-400 leading-relaxed mb-8">
+          I am eager to participate in workshops, explore emerging technologies, and gain practical experience through technical projects — continuously closing the gap between classroom theory and real-world application.
+        </p>
+
+        <!-- Learning pillars -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 glass-card p-4 group hover:border-blue-500/30 transition-all">
+            <div class="w-9 h-9 rounded-lg bg-blue-500/15 flex items-center justify-center group-hover:bg-blue-500/25 transition-colors">
+              <i data-lucide="book-open" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-200 font-medium text-sm">Structured Online Learning</div>
+              <div class="text-slate-500 text-xs">Infosys Springboard & academic platforms</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 glass-card p-4 group hover:border-violet-500/30 transition-all">
+            <div class="w-9 h-9 rounded-lg bg-violet-500/15 flex items-center justify-center group-hover:bg-violet-500/25 transition-colors">
+              <i data-lucide="users" class="w-5 h-5 text-violet-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-200 font-medium text-sm">Hackathons & Team Projects</div>
+              <div class="text-slate-500 text-xs">Smart India Hackathon, IDP &amp; more</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 glass-card p-4 group hover:border-cyan-500/30 transition-all">
+            <div class="w-9 h-9 rounded-lg bg-cyan-500/15 flex items-center justify-center group-hover:bg-cyan-500/25 transition-colors">
+              <i data-lucide="flask-conical" class="w-5 h-5 text-cyan-400"></i>
+            </div>
+            <div>
+              <div class="text-slate-200 font-medium text-sm">Practical Experimentation</div>
+              <div class="text-slate-500 text-xs">Applying concepts to real-world problem statements</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: interests grid -->
+      <div id="interests" class="reveal">
+        <div class="section-tag mb-4">areas of interest</div>
+        <div class="grid grid-cols-2 gap-4">
+
+          <div class="interest-card">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-700/20 border border-blue-500/20 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="brain" class="w-6 h-6 text-blue-400"></i>
+            </div>
+            <div class="text-slate-200 font-semibold text-sm mb-1">Artificial Intelligence</div>
+            <div class="text-slate-500 text-xs">Machine learning, intelligent systems</div>
+          </div>
+
+          <div class="interest-card">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-pink-700/20 border border-red-500/20 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="shield-check" class="w-6 h-6 text-red-400"></i>
+            </div>
+            <div class="text-slate-200 font-semibold text-sm mb-1">Cybersecurity</div>
+            <div class="text-slate-500 text-xs">Encryption, secure systems, digital forensics</div>
+          </div>
+
+          <div class="interest-card">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-700/20 border border-orange-500/20 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="link" class="w-6 h-6 text-orange-400"></i>
+            </div>
+            <div class="text-slate-200 font-semibold text-sm mb-1">Blockchain Technology</div>
+            <div class="text-slate-500 text-xs">Decentralized systems &amp; cryptography</div>
+          </div>
+
+          <div class="interest-card">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-teal-700/20 border border-green-500/20 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="code" class="w-6 h-6 text-green-400"></i>
+            </div>
+            <div class="text-slate-200 font-semibold text-sm mb-1">Software Development</div>
+            <div class="text-slate-500 text-xs">Building practical, meaningful applications</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SOFT SKILLS
+════════════════════════════════════════════ -->
+<section class="py-20 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent"></div>
+
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="reveal mb-12 text-center">
+      <div class="section-tag justify-center">beyond the code</div>
+      <h2 class="text-4xl sm:text-5xl font-black">Soft <span class="gradient-text">Skills</span></h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 reveal">
+
+      <div class="soft-pill">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        Communication
+      </div>
+      <div class="soft-pill">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        Teamwork
+      </div>
+      <div class="soft-pill">
+        <i data-lucide="puzzle" class="w-5 h-5"></i>
+        Problem-Solving
+      </div>
+      <div class="soft-pill">
+        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+        Adaptability
+      </div>
+      <div class="soft-pill">
+        <i data-lucide="clock" class="w-5 h-5"></i>
+        Time Management
+      </div>
+      <div class="soft-pill">
+        <i data-lucide="trending-up" class="w-5 h-5"></i>
+        Continuous Learning
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact" class="py-28 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
+
+  <!-- glow -->
+  <div class="orb w-80 h-80 bg-blue-600/10 top-10 right-10 -z-0"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6">
+
+    <div class="reveal mb-16 text-center">
+      <div class="section-tag justify-center">get in touch</div>
+      <h2 class="text-4xl sm:text-5xl font-black">Let's <span class="gradient-text">Connect</span></h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">I'm always interested in learning, collaborating, and exploring new opportunities in technology.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left: contact info -->
+      <div class="reveal space-y-5">
+        <a href="mailto:amulyahp67@gmail.com"
+           class="glass-card p-5 flex items-center gap-4 group hover:border-blue-500/30 transition-all no-underline">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/25 transition-colors">
+            <i data-lucide="mail" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-0.5">Email</div>
+            <div class="text-slate-200 font-medium">amulyahp67@gmail.com</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-600 ml-auto group-hover:text-blue-400 transition-colors"></i>
+        </a>
+
+        <a href="https://linkedin.com/in/amulya-h-p-256521389/" target="_blank" rel="noopener noreferrer"
+           class="glass-card p-5 flex items-center gap-4 group hover:border-blue-500/30 transition-all no-underline">
+          <div class="w-12 h-12 rounded-xl bg-blue-700/20 border border-blue-600/20 flex items-center justify-center group-hover:bg-blue-700/30 transition-colors">
+            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-0.5">LinkedIn</div>
+            <div class="text-slate-200 font-medium">amulya-h-p-256521389</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-600 ml-auto group-hover:text-blue-400 transition-colors"></i>
+        </a>
+
+        <a href="https://github.com/amulyahp67-stack" target="_blank" rel="noopener noreferrer"
+           class="glass-card p-5 flex items-center gap-4 group hover:border-blue-500/30 transition-all no-underline">
+          <div class="w-12 h-12 rounded-xl bg-slate-700/30 border border-slate-600/20 flex items-center justify-center group-hover:bg-slate-700/50 transition-colors">
+            <svg class="w-6 h-6 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-0.5">GitHub</div>
+            <div class="text-slate-200 font-medium">amulyahp67-stack</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-600 ml-auto group-hover:text-blue-400 transition-colors"></i>
+        </a>
+
+        <!-- Languages -->
+        <div class="glass-card p-5">
+          <div class="text-slate-400 text-xs uppercase tracking-widest font-mono mb-3">Languages</div>
+          <div class="flex gap-3">
+            <span class="skill-chip text-sm" style="padding:6px 14px">🇬🇧 English</span>
+            <span class="skill-chip text-sm" style="padding:6px 14px">🇮🇳 Kannada</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal">
+        <div class="glass-card p-8">
+          <h3 class="text-xl font-bold text-slate-200 mb-6">Send a Message</h3>
+
+          <form id="contact-form" novalidate onsubmit="handleFormSubmit(event)">
+            <div class="space-y-5">
+
+              <div>
+                <label class="block text-sm text-slate-400 mb-2 font-medium" for="f-name">Your Name</label>
+                <input id="f-name" type="text" class="form-input" placeholder="e.g. Ravi Kumar" autocomplete="name" />
+                <span class="hidden text-red-400 text-xs mt-1" id="err-name">Please enter your name.</span>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-400 mb-2 font-medium" for="f-email">Email Address</label>
+                <input id="f-email" type="email" class="form-input" placeholder="you@example.com" autocomplete="email" />
+                <span class="hidden text-red-400 text-xs mt-1" id="err-email">Please enter a valid email.</span>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-400 mb-2 font-medium" for="f-msg">Message</label>
+                <textarea id="f-msg" rows="5" class="form-input resize-none" placeholder="Hi Amulya, I'd love to connect about…"></textarea>
+                <span class="hidden text-red-400 text-xs mt-1" id="err-msg">Please write a message.</span>
+              </div>
+
+              <!-- Success / info banner -->
+              <div id="form-info" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+              <button type="submit" class="btn-primary w-full py-3.5">
+                <span class="flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Send Message
+                </span>
+              </button>
+
+              <p class="text-xs text-slate-600 text-center">
+                No backend is connected — this form collects your message locally. Reach out directly at
+                <a href="mailto:amulyahp67@gmail.com" class="text-blue-500 hover:underline">amulyahp67@gmail.com</a>.
+              </p>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CERTIFICATES
+════════════════════════════════════════════ -->
+<section id="certificates" class="py-28 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
+
+  <!-- background glow -->
+  <div class="orb w-80 h-80 bg-blue-600/10 bottom-10 left-10" style="animation-delay:2s"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6">
+
+    <div class="reveal mb-14 text-center">
+      <div class="section-tag justify-center">achievements</div>
+      <h2 class="text-4xl sm:text-5xl font-black">My <span class="gradient-text">Certificates</span></h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Credentials earned through structured learning and skill development programmes.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+      <!-- Certificate 1 -->
+      <div class="glass-card overflow-hidden reveal cert-card" style="transition-delay:0.05s">
+        <!-- image clickable for full view -->
+        <a href="./certificate1.jpeg" target="_blank" rel="noopener noreferrer" class="block relative group overflow-hidden" style="aspect-ratio:4/3;">
+          <img
+            src="./certificate1.jpeg"
+            alt="Certificate 1 — Amulya H P"
+            style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);"
+            class="cert-img"
+          />
+          <!-- hover overlay -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background:rgba(2,8,23,0.6);backdrop-filter:blur(2px);">
+            <div class="flex items-center gap-2 text-white font-semibold text-sm bg-white/10 border border-white/20 rounded-full px-4 py-2">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              View Full Size
+            </div>
+          </div>
+        </a>
+        <div class="p-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                   style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.2)">
+                <i data-lucide="award" class="w-5 h-5 text-blue-400"></i>
+              </div>
+              <div>
+                <div class="text-slate-200 font-semibold text-sm">Certificate of Achievement</div>
+                <div class="text-slate-500 text-xs font-mono mt-0.5">certificate1.jpeg</div>
+              </div>
+            </div>
+            <a href="./certificate1.jpeg" target="_blank" rel="noopener noreferrer"
+               class="text-slate-500 hover:text-blue-400 transition-colors p-1.5 rounded-lg hover:bg-blue-500/10"
+               title="Open full size">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="glass-card overflow-hidden reveal cert-card" style="transition-delay:0.15s">
+        <a href="./certificate2.jpeg" target="_blank" rel="noopener noreferrer" class="block relative group overflow-hidden" style="aspect-ratio:4/3;">
+          <img
+            src="./certificate2.jpeg"
+            alt="Certificate 2 — Amulya H P"
+            style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);"
+            class="cert-img"
+          />
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background:rgba(2,8,23,0.6);backdrop-filter:blur(2px);">
+            <div class="flex items-center gap-2 text-white font-semibold text-sm bg-white/10 border border-white/20 rounded-full px-4 py-2">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              View Full Size
+            </div>
+          </div>
+        </a>
+        <div class="p-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                   style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.2)">
+                <i data-lucide="award" class="w-5 h-5 text-violet-400"></i>
+              </div>
+              <div>
+                <div class="text-slate-200 font-semibold text-sm">Certificate of Achievement</div>
+                <div class="text-slate-500 text-xs font-mono mt-0.5">certificate2.jpeg</div>
+              </div>
+            </div>
+            <a href="./certificate2.jpeg" target="_blank" rel="noopener noreferrer"
+               class="text-slate-500 hover:text-violet-400 transition-colors p-1.5 rounded-lg hover:bg-violet-500/10"
+               title="Open full size">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="border-t border-white/5 py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+
+    <div class="text-slate-500 text-sm text-center sm:text-left">
+      <span class="gradient-text font-bold">Amulya H P</span> — Designed &amp; Built with ♥
+      <span class="font-mono text-slate-700"> · </span>
+      © <span id="year"></span>
+    </div>
+
+    <div class="flex items-center gap-5">
+      <a href="https://github.com/amulyahp67-stack" target="_blank" rel="noopener noreferrer"
+         class="text-slate-500 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com/in/amulya-h-p-256521389/" target="_blank" rel="noopener noreferrer"
+         class="text-slate-500 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+      <a href="mailto:amulyahp67@gmail.com"
+         class="text-slate-500 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+      </a>
+    </div>
+
+    <div class="hidden sm:flex items-center gap-4 text-xs text-slate-700 font-mono">
+      <a href="#home" class="hover:text-slate-400 transition-colors">Home</a>
+      <span>·</span>
+      <a href="#about" class="hover:text-slate-400 transition-colors">About</a>
+      <span>·</span>
+      <a href="#projects" class="hover:text-slate-400 transition-colors">Projects</a>
+      <span>·</span>
+      <a href="#contact" class="hover:text-slate-400 transition-colors">Contact</a>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  /* ── Init Lucide icons ── */
+  lucide.createIcons();
+
+  /* ── Footer year ── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ── Navbar scroll effect ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.style.background = 'rgba(2, 8, 23, 0.95)';
+      navbar.style.backdropFilter = 'blur(16px)';
+      navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+    } else {
+      navbar.style.background = 'transparent';
+      navbar.style.backdropFilter = 'none';
+      navbar.style.borderBottom = 'none';
+    }
+  });
+
+  /* ── Hamburger menu ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    // swap icon
+    hamburger.innerHTML = menuOpen
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+  });
+
+  // Close mobile menu when a link is clicked
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      hamburger.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ── Active nav highlight ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a.nav-link');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.style.color = link.getAttribute('href') === `#${id}` ? '#e2e8f0' : '';
+        });
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  /* ── Contact form ── */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg   = document.getElementById('f-msg').value.trim();
+    const info  = document.getElementById('form-info');
+
+    // Reset errors
+    ['name','email','msg'].forEach(f => {
+      document.getElementById(`err-${f}`).classList.add('hidden');
+    });
+
+    let valid = true;
+
+    if (!name) {
+      document.getElementById('err-name').classList.remove('hidden');
+      valid = false;
+    }
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) {
+      document.getElementById('err-email').classList.remove('hidden');
+      valid = false;
+    }
+
+    if (!msg || msg.length < 10) {
+      document.getElementById('err-msg').classList.remove('hidden');
+      document.getElementById('err-msg').textContent = 'Please write at least 10 characters.';
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Show info banner (no backend — just client-side feedback)
+    info.classList.remove('hidden');
+    info.className = 'rounded-xl p-4 text-sm font-medium bg-blue-500/10 border border-blue-500/20 text-blue-300';
+    info.innerHTML = `
+      <div class="flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 text-blue-400 flex-shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Thanks, <strong>${escapeHtml(name)}</strong>! Your message was noted locally. Since there's no backend connected, please also email directly at <a href="mailto:amulyahp67@gmail.com" class="underline">amulyahp67@gmail.com</a> to ensure Amulya receives it.</span>
+      </div>`;
+
+    // Clear fields
+    document.getElementById('f-name').value  = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-msg').value   = '';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ── Smooth scroll polyfill for older safari ── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
